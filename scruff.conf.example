@@ -1,0 +1,39 @@
+# Scruff example configuration
+#
+# Copy this file, tweak it, then run:
+#   ./scruff.py --config my-scruff.conf
+
+# Base directory for Scruff state. If you leave state_file/log_file commented out,
+# they'll live under this directory as state.json and scruff.log.
+state_dir = "~/.scruff"
+state_file = "~/.scruff/state.json"
+log_file = "~/.scruff/scruff.log"
+
+disk_mounts = ["/", "/home"]
+disk_growl_percent = 80
+disk_bark_percent = 90
+
+ssh_window_minutes = 60
+ssh_growl_threshold = 5
+ssh_bark_threshold = 20
+
+tmp_dirs = ["/tmp", "/var/tmp"]
+tmp_max_depth = 2
+tmp_large_file_mb = 100
+tmp_old_file_days = 14
+# Regex patterns for files you care about leaving behind in temp space.
+tmp_watch_patterns = ["^report_.*\\.tmp$", "^session_.*\\.json$"]
+
+known_ports = [22, 80, 443]
+remember_ports = true
+known_large_owners = ["root"]
+
+process_memory_bark_percent = 50.0
+zombie_report_limit = 5
+command_timeout_seconds = 10
+
+[service_checks]
+# Example: alert if a web server is not active
+web = "systemctl is-active --quiet nginx"
+# Example: alert if a custom worker is missing
+worker = "pgrep -f my-worker-process >/dev/null"
